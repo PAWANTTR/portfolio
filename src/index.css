@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/* =========================================================
+   CSS VARIABLES - Spider-Verse Cinematic Design System
+   ========================================================= */
+:root {
+  --black: #050505;
+  --black-soft: #0a0a0a;
+  --spider-red: #E53935;
+  --spider-red-glow: rgba(229, 57, 53, 0.6);
+  --spider-red-subtle: rgba(229, 57, 53, 0.15);
+  --royal-blue: #0A4D9B;
+  --electric-blue: #1565C0;
+  --blue-glow: rgba(10, 77, 155, 0.5);
+  --blue-subtle: rgba(10, 77, 155, 0.12);
+  --white: #FFFFFF;
+  --white-80: rgba(255,255,255,0.8);
+  --white-60: rgba(255,255,255,0.6);
+  --white-20: rgba(255,255,255,0.2);
+  --white-10: rgba(255,255,255,0.08);
+  --white-05: rgba(255,255,255,0.04);
+
+  --font-heading: 'Bangers', 'Impact', cursive;
+  --font-primary: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-med: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-cinematic: 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: none;
+}
+
+a { color: inherit; text-decoration: none; cursor: none; }
+ul { list-style: none; }
+button { cursor: none; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* =========================================================
+   TYPOGRAPHY UTILITIES
+   ========================================================= */
+.font-primary { font-family: var(--font-primary); }
+
+.text-red { color: var(--spider-red); }
+.text-blue { color: var(--electric-blue); }
+.text-muted { color: var(--white-60); }
+
+.text-gradient-red {
+  background: linear-gradient(135deg, #FF6B6B 0%, var(--spider-red) 50%, #B71C1C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #64B5F6 0%, var(--electric-blue) 50%, var(--royal-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =========================================================
+   GLASSMORPHISM
+   ========================================================= */
+.glass {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid var(--white-10);
+}
+
+.glass-red {
+  background: rgba(229, 57, 53, 0.08);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid rgba(229, 57, 53, 0.2);
+}
+
+/* =========================================================
+   GLOW EFFECTS
+   ========================================================= */
+.glow-red {
+  box-shadow: 0 0 30px var(--spider-red-glow), 0 0 60px rgba(229,57,53,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.glow-blue {
+  box-shadow: 0 0 30px var(--blue-glow), 0 0 60px rgba(10,77,155,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* =========================================================
+   SECTION BASE
+   ========================================================= */
+.section-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.section-label {
+  font-family: var(--font-primary);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--spider-red);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--spider-red);
+  box-shadow: 0 0 8px var(--spider-red);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 400;           /* Bangers is naturally heavy at 400 */
+  line-height: 0.92;
+  letter-spacing: 3px;        /* Bangers looks best with a bit of space */
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================================
+   WEB SHOOTER BUTTON
+   ========================================================= */
+.web-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--white);
+  background: var(--spider-red);
+  border: none;
+  border-radius: 4px;
+  cursor: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  z-index: 1;
+}
+
+.web-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -100%;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+  transform: translateY(-50%);
+  transition: left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.web-btn:hover {
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 0 0 25px var(--spider-red-glow), 0 20px 40px rgba(229,57,53,0.25);
+}
+
+.web-btn:hover::before {
+  left: 100%;
+}
+
+.web-btn-outline {
+  background: transparent;
+  border: 1px solid var(--white-20);
+  color: var(--white-80);
+}
+
+.web-btn-outline:hover {
+  border-color: var(--spider-red);
+  color: var(--white);
+  box-shadow: 0 0 25px var(--spider-red-glow);
+}
+
+/* =========================================================
+   CURSOR (hidden native)
+   ========================================================= */
+* { cursor: none !important; }
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb {
+  background: var(--spider-red);
+  border-radius: 2px;
+  box-shadow: 0 0 6px var(--spider-red);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes rotateSlowly {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulsateGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes swayWeb {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 768px) {
+  .section-container { padding: 0 1.5rem; }
+  .section-title { letter-spacing: 0; }
+  * { cursor: auto !important; }
+  body { cursor: auto; }
+}

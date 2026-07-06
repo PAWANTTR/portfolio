@@ -1,0 +1,100 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.5rem 3rem;
+  will-change: transform;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+}
+
+.inner.scrolled {
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-color: var(--white-10);
+  box-shadow: 0 0 60px rgba(229, 57, 53, 0.05), 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--white);
+  transition: color 0.2s ease;
+}
+
+.logo:hover { color: var(--spider-red); }
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+  color: var(--spider-red);
+  filter: drop-shadow(0 0 8px var(--spider-red));
+  transition: filter 0.3s ease;
+}
+
+.logo:hover .logoIcon {
+  filter: drop-shadow(0 0 16px var(--spider-red));
+}
+
+.links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.link {
+  position: relative;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--white-60);
+  transition: color 0.2s ease;
+  padding-bottom: 4px;
+}
+
+.link:hover, .linkActive {
+  color: var(--white);
+}
+
+.linkUnderline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--spider-red);
+  box-shadow: 0 0 8px var(--spider-red);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.link:hover .linkUnderline,
+.linkActive .linkUnderline {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 1rem 1.5rem; }
+  .links { display: none; }
+}

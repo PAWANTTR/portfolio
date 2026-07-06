@@ -1,0 +1,235 @@
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 3rem;
+}
+
+.ambientRed {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(229, 57, 53, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: pulseAmbient 6s ease-in-out infinite;
+}
+
+.ambientBlue {
+  position: absolute;
+  bottom: -20%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(10, 77, 155, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: pulseAmbient 8s ease-in-out infinite reverse;
+}
+
+@keyframes pulseAmbient {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.spiderManChar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 0 20px rgba(229, 57, 53, 0.7));
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+}
+
+.spiderManChar svg {
+  overflow: visible;
+}
+
+.spiderManChar g {
+  transform-box: fill-box;
+}
+
+.webThread {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 6;
+  animation: webThreadFlow 0.55s linear infinite;
+}
+
+@keyframes webThreadFlow {
+  to { stroke-dashoffset: -11; }
+}
+
+.webShot {
+  stroke: rgba(255, 255, 255, 0.86);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 5;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.65));
+  animation: webThreadFlow 0.45s linear infinite;
+}
+
+.actionMark {
+  position: absolute;
+  width: 42px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), var(--spider-red));
+  box-shadow: 0 0 12px rgba(229, 57, 53, 0.55);
+  pointer-events: none;
+}
+
+.actionMarkOne {
+  top: 22px;
+  left: -32px;
+  transform: rotate(-28deg);
+  animation: actionDash 0.7s ease-in-out infinite;
+}
+
+.actionMarkTwo {
+  right: -28px;
+  bottom: 16px;
+  transform: rotate(24deg);
+  animation: actionDash 0.8s ease-in-out infinite reverse;
+}
+
+@keyframes actionDash {
+  0%, 100% { width: 22px; opacity: 0.25; }
+  50% { width: 50px; opacity: 1; }
+}
+
+.emblemBg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90vmin;
+  height: 90vmin;
+  color: rgba(229, 57, 53, 0.06);
+  z-index: 0;
+  pointer-events: none;
+  animation: rotateSlowly 40s linear infinite;
+  will-change: transform;
+}
+
+@keyframes rotateSlowly {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  width: 100%;
+}
+
+.overline {
+  margin-bottom: 2rem;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: clamp(6rem, 20vw, 18rem);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: 6px;
+  color: var(--white);
+  text-shadow: 0 0 80px rgba(229, 57, 53, 0.2), 4px 4px 0px rgba(10, 77, 155, 0.4);
+  margin-bottom: 0;
+}
+
+.nameLine2 {
+  display: block;
+  background: linear-gradient(135deg, #FF6B6B 0%, var(--spider-red) 40%, #B71C1C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.titleRow {
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.mainRole {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  color: var(--white-60);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.roleTag {
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--white-60);
+  background: var(--white-05);
+  border: 1px solid var(--white-10);
+  padding: 0.35rem 1rem;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.roleTag:hover {
+  background: var(--spider-red-subtle);
+  border-color: rgba(229, 57, 53, 0.3);
+  color: var(--white);
+}
+
+.actions {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 5rem;
+}
+
+.scrollIndicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: var(--white-20);
+  text-transform: uppercase;
+}
+
+.scrollLine {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--spider-red), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleX(1); }
+  50% { opacity: 1; transform: scaleX(1.3); }
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 0 1.5rem; }
+  .name { letter-spacing: 0; }
+  .actions { flex-direction: column; }
+}

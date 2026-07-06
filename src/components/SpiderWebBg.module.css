@@ -1,0 +1,36 @@
+.webContainer {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.topLeft {
+  top: -100px;
+  left: -100px;
+}
+
+.topRight {
+  top: -100px;
+  right: -100px;
+}
+
+.bottomRight {
+  bottom: -100px;
+  right: -100px;
+}
+
+.bottomLeft {
+  bottom: -100px;
+  left: -100px;
+}
+
+.webSvg {
+  animation: swayWeb 12s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes swayWeb {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.02); }
+}

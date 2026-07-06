@@ -1,0 +1,206 @@
+.contact {
+  padding: 12rem 0 6rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.bgWeb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 800px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+  animation: swayWeb 15s ease-in-out infinite;
+}
+
+@keyframes swayWeb {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+  50% { transform: translate(-50%, -50%) rotate(3deg); }
+}
+
+.ambientRed {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  height: 80vw;
+  background: radial-gradient(circle, rgba(229, 57, 53, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  animation: pulsateGlow 5s ease-in-out infinite;
+}
+
+.ambientBlue {
+  position: absolute;
+  bottom: -10%;
+  left: 10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(10, 77, 155, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes pulsateGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.fogLayer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(5,5,5,0.4) 60%, rgba(5,5,5,0.9) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Spider-Man hanging */
+.spiderMan {
+  position: absolute;
+  top: 0;
+  right: 15%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.thread {
+  width: 2px;
+  height: 180px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.15));
+  transform-origin: top center;
+  box-shadow: 0 0 4px rgba(255,255,255,0.3);
+}
+
+.spiderFigure {
+  transform-origin: top center;
+  filter: drop-shadow(0 0 20px rgba(229, 57, 53, 0.5));
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-family: var(--font-primary);
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--white-60);
+  max-width: 520px;
+  margin: 0 auto 3rem;
+}
+
+.ctas {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 5rem;
+}
+
+/* Social icons on threads */
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 6rem;
+}
+
+.socialWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.socialThread {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+}
+
+.socialIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--white-60);
+  transition: color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.socialIcon:hover {
+  color: var(--white);
+  box-shadow: 0 0 25px var(--spider-red-glow);
+  border-color: rgba(229, 57, 53, 0.4);
+}
+
+/* Footer bar */
+.footerBar {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--white-10);
+  padding-top: 3rem;
+  text-align: center;
+}
+
+.emblemWatermark {
+  width: 80px;
+  height: 80px;
+  color: rgba(229, 57, 53, 0.08);
+  margin: 0 auto 1.5rem;
+  animation: rotateSlowly 30s linear infinite;
+}
+
+@keyframes rotateSlowly {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.quote {
+  font-family: var(--font-primary);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--white-60);
+  letter-spacing: 1px;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: var(--white-20);
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .heading { letter-spacing: 0; }
+  .socials { gap: 2rem; }
+  .spiderMan { right: 5%; }
+}
